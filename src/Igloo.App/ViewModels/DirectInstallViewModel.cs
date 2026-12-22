@@ -103,7 +103,7 @@ public sealed partial class DirectInstallViewModel : ObservableObject
                 .FirstOrDefault();
             if (newest is null)
             {
-                LogTail = System.Windows.Application.Current.TryFindResource("Log.None") as string ?? "Log.None";
+                LogTail = System.Windows.Application.Current?.TryFindResource("Log.None") as string ?? "Log.None";
                 return;
             }
 
@@ -119,7 +119,7 @@ public sealed partial class DirectInstallViewModel : ObservableObject
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
                                       or SecurityException or DirectoryNotFoundException)
         {
-            var template = System.Windows.Application.Current.TryFindResource("Log.ReadError") as string ?? "Log.ReadError: {0}";
+            var template = System.Windows.Application.Current?.TryFindResource("Log.ReadError") as string ?? "Log.ReadError: {0}";
             LogTail = LocalizedFormat.Format(template, ex.Message);
         }
     }
