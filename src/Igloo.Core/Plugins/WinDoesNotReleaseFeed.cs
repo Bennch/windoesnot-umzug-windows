@@ -12,6 +12,7 @@ public static class WinDoesNotReleaseFeed
     public static async Task<DistroIsoSpec?> LoadAsync(HttpClient client, string language,
         string cachePath, CancellationToken ct = default)
     {
+        ArgumentNullException.ThrowIfNull(client);
         if (language is not ("en" or "de"))
             throw new ArgumentOutOfRangeException(nameof(language));
 
@@ -69,6 +70,9 @@ public static class WinDoesNotReleaseFeed
             || url.UserInfo.Length != 0 || url.Query.Length != 0 || url.Fragment.Length != 0)
             throw new InvalidDataException("Invalid WinDoesNot ISO metadata.");
 
+        // The release feed and stored ISO metadata use lowercase hexadecimal SHA-256.
+#pragma warning disable CA1308 // Preserve the feed's canonical hash format.
         return new DistroIsoSpec { DownloadUrl = url, Sha256 = hash.ToLowerInvariant() };
+#pragma warning restore CA1308
     }
 }

@@ -11,7 +11,9 @@ public class RawIsoBlocksTests
     public async Task Writes_original_bytes_and_pads_only_the_last_sector(int length)
     {
         var bytes = new byte[length];
+#pragma warning disable CA5394 // Seeded test data is deterministic and is never used for security.
         new Random(42).NextBytes(bytes);
+#pragma warning restore CA5394
         using var source = new MemoryStream(bytes);
         using var target = new MemoryStream();
         await RawIsoBlocks.WriteAsync(source, target, length, 512);
@@ -27,7 +29,7 @@ public class RawIsoBlocksTests
         using var source = new MemoryStream(new byte[1024]);
         using var target = new MemoryStream();
         using var cts = new CancellationTokenSource();
-        cts.Cancel();
+        await cts.CancelAsync();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => RawIsoBlocks.WriteAsync(source, target, 1024, 512, cancellationToken: cts.Token));
         Assert.Equal(0, target.Length);
     }

@@ -11,6 +11,7 @@ internal static partial class HeadlessExport
     private static readonly string[] Excluded = ["Default", "Public", "All Users", "Default User", "systemprofile", "LocalService", "NetworkService"];
 
     [LibraryImport("kernel32.dll", SetLastError = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool AttachConsole(int processId);
 

@@ -10,7 +10,9 @@ public static class BitLockerProtectionCommand
     {
         if (!userConfirmed) return null;
         if (string.IsNullOrWhiteSpace(systemDrive) || systemDrive.Any(char.IsControl) ||
-            systemDrive.Contains(' ') || systemDrive.Contains('/') || systemDrive.Contains('\\'))
+            systemDrive.Contains(' ', StringComparison.Ordinal) ||
+            systemDrive.Contains('/', StringComparison.Ordinal) ||
+            systemDrive.Contains('\\', StringComparison.Ordinal))
             throw new ArgumentException("Invalid system drive.", nameof(systemDrive));
         return new WindowsCommandSpec("manage-bde.exe",
             ["-protectors", "-disable", systemDrive, "-RebootCount", "1"]);
