@@ -2,6 +2,8 @@
 
 WinDoesNot Setup is a Windows companion application for preparing a WinDoesNot installation. It is based on [iGloo by Gilles Duif](https://github.com/gillesduif/iGloo) and remains licensed under GPL-3.0-or-later. See [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
+<p align="center"><img src="docs/assets/screenshot-willkommen.png" width="48%" alt="Welcome page"> <img src="docs/assets/screenshot-dateien.png" width="48%" alt="Choosing files, Wi-Fi and browser passwords"></p>
+
 ## What it does today
 
 **WinDoesNot Umzug for Windows** is the data assistant that runs on the old Windows PC before switching to WinDoesNot.
