@@ -1,0 +1,12 @@
+Based on iGloo by Gilles Duif, modified for WinDoesNot.
+
+Original iGloo copyright notices remain in COPYRIGHT and source files.
+This modified work remains GPL-3.0-or-later; see LICENSE.
+
+Changes in this working copy:
+- Limited the catalog to WinDoesNot and kept installation unavailable.
+- Added WinDoesNot release metadata validation and offline cache.
+- Replaced visible brand assets and added light and dark WPF themes.
+- Added English and German XAML resources and safety notices.
+- Added language-dependent file staging target names.
+- Marked historical upstream documents and documented untested installation paths.

@@ -1,0 +1,6 @@
+name: "CodeQL config"
+
+paths-ignore:
+  - '**/obj/**'
+  - '**/*.g.cs'
+  - '**/*.g.i.cs'

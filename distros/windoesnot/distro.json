@@ -1,0 +1,25 @@
+{
+  "$schema": "../_schema/distro.schema.json",
+  "id": "windoesnot",
+  "displayName": "WinDoesNot",
+  "description": "WinDoesNot basiert auf Arch Linux und CachyOS. Die Live-ISO ist auf Englisch und Deutsch verfügbar.",
+  "logo": "logo/windoesnot-icon-1024.png",
+  "status": "available",
+  "defaultDesktopEnvironment": "Hyprland",
+  "installerType": "Calamares",
+  "releaseManifestUrl": "https://windoesnot.me/releases.json",
+  "iso": {
+    "downloadUrl": "https://windoesnot.me/releases.json",
+    "sha256": ""
+  },
+  "tags": ["arch-based"],
+  "minimumRequirements": {
+    "minRamBytes": 4294967296,
+    "minDiskBytes": 42949672960,
+    "requiresUefi": false,
+    "requires64Bit": true
+  },
+  "maintainer": {
+    "note": "ISO-URL und Hash kommen zur Laufzeit aus releases.json."
+  }
+}
